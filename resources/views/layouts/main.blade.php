@@ -96,6 +96,8 @@
                     <a href="#!" class="nav-link">Android App</a>
                     <a href="#!" class="nav-link">ios App</a>
                     <a href="#!" class="nav-link">Blog</a>
+
+
                     <a href="#!" class="nav-link">Partners</a>
                     <a href="#!" class="nav-link">Careers</a>
                 </nav>
