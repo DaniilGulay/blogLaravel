@@ -1,0 +1,2 @@
+2024/06/13 07:30:04 [notice] 42#42: signal process started
+2024/06/18 05:17:58 [emerg] 1#1: host not found in upstream "app" in /etc/nginx/sites-enabled/laravel.local.conf:29
