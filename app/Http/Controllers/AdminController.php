@@ -13,4 +13,9 @@ class AdminController extends Controller
     {
         return view('admin.main.index');
     }
+
+    public function categories()
+    {
+        return view('admin.categories.index');
+    }
 }
