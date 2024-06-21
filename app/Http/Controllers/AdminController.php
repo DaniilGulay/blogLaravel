@@ -11,6 +11,6 @@ class AdminController extends Controller
      */
     public function index(Request $request)
     {
-        return 111;
+        return view('admin.main.index');
     }
 }
