@@ -21,15 +21,14 @@ class AdminController extends Controller
         return view('admin.categories.index');
     }
 
-    public function create()
+
+    public function create(AdminRequest $request)
     {
+        if (request()->method() === 'POST') {
+            $data = $request->validated();
+            Category::firstOrcreate($data);
+            return redirect()->route('admin.categories.index');
+        }
         return view('admin.categories.create');
     }
-    public function store(AdminRequest $request)
-    {
-        $data = $request->validated();
-        Category::firstOrcreate($data);
-        return redirect()->route('admin.categories.index');
-    }
-
 }
