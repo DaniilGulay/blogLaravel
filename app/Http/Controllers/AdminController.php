@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tag;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\AdminRequest;
+use App\Http\Requests\TagAdminRequest;
 
 class AdminController extends Controller
 {
@@ -22,7 +24,18 @@ class AdminController extends Controller
         return view('admin.categories.index', compact('categories'));
     }
 
-    public function create()
+    public function tags()
+    {
+        $tags = Tag::all();
+        return view('admin.tag.index', compact('tags'));
+    }
+
+    public function createTag()
+    {
+        return view('admin.tag.create');
+    }
+
+    public function createCategories()
     {
         return view('admin.categories.create');
     }
@@ -34,5 +47,14 @@ class AdminController extends Controller
         $data = $request->validated();
         Category::firstOrcreate($data);
         return redirect()->route('admin.categories.index');
+    }
+
+    public function storeTag(TagAdminRequest $request)
+    {
+        $token = $request->session()->token();
+        $token = csrf_token();
+        $data = $request->validated();
+        Tag::firstOrcreate($data);
+        return redirect()->route('admin.tag.index');
     }
 }
