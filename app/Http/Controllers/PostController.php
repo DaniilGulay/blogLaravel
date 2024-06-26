@@ -25,4 +25,10 @@ class PostController extends Controller
         $category->update($data);
         return view('admin.categories.show', compact('category'));
     }
+
+    public function delete(Category $category)
+    {
+                $category->delete();
+        return redirect()->route('admin.categories.index');
+    }
 }

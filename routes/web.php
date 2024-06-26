@@ -23,6 +23,7 @@ Route::group([['namespace' => 'Category', 'prefix' => 'categories']], function (
     Route::get('/admin/categories/{category}', [PostController::class, 'show'])->name('admin.category.show');
     Route::get('/admin/categories/{category}/edit', [PostController::class, 'edit'])->name('admin.category.edit');
     Route::patch('/admin/categories/{category}', [PostController::class, 'update'])->name('admin.category.update');
+    Route::delete('/admin/categories/{category}', [PostController::class, 'delete'])->name('admin.category.delete');
 });
 
 Auth::routes();
