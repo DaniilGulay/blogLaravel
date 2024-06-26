@@ -31,7 +31,7 @@
                             <div class="form-group">
                                 <label>Название</label>
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                <input type="text" class="form-control" name="title" placeholder="Название категории" value="{{$tag->title}}">
+                                <input type="text" class="form-control" name="title" placeholder="Название тэга" value="{{$tag->title}}">
                                 @error('title')
                                 <div class="text-danger">Это поле необходимо заполнить</div>
                                 @enderror
