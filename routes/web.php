@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
 use App\Http\Requests\AdminRequest;
 
@@ -16,9 +17,10 @@ Route::controller(AdminController::class)->group(function () {
     Route::get('/admin', 'index');
     Route::get('/admin/categories', 'categories')->name('admin.categories.index');
     Route::get('/admin/categories/create', 'create')->name('admin.categories.create');
-    Route::post('/admin/categories/create', 'create')->name('admin.categories.create');
+    Route::post('/admin/categories/create', 'store')->name('admin.categories.store');
 });
 
+Route::get('/admin/categories/{category}', [PostController::class, 'show'])->name('admin.category.show');
 
 Auth::routes();
 

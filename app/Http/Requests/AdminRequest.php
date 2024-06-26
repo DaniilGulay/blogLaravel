@@ -25,4 +25,5 @@ class AdminRequest extends FormRequest
             'title' => 'required|string'
         ];
     }
+
 }

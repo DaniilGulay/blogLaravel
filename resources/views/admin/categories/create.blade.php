@@ -19,7 +19,6 @@
             </div><!-- /.container-fluid -->
         </div>
         <!-- /.content-header -->
-
         <!-- Main content -->
         <section class="content">
             <div class="container-fluid">
@@ -29,8 +28,12 @@
                         <form action="{{route('admin.categories.create')}}" method="POST" class="w-25">
                             @csrf
                             <div class="form-group">
-                                <label >Название</label>
+                                <label>Название</label>
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                                 <input type="text" class="form-control" name="title" placeholder="Название категории">
+                                @error('title')
+                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                @enderror
                             </div>
                             <input type="submit" class="btn btn-primary" value="Добавить">
                         </form>

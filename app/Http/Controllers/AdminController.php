@@ -18,17 +18,21 @@ class AdminController extends Controller
 
     public function categories()
     {
-        return view('admin.categories.index');
+        $categories = Category::all();
+        return view('admin.categories.index', compact('categories'));
     }
 
-
-    public function create(AdminRequest $request)
+    public function create()
     {
-        if (request()->method() === 'POST') {
-            $data = $request->validated();
-            Category::firstOrcreate($data);
-            return redirect()->route('admin.categories.index');
-        }
         return view('admin.categories.create');
+    }
+
+    public function store(AdminRequest $request)
+    {
+        $token = $request->session()->token();
+        $token = csrf_token();
+        $data = $request->validated();
+        Category::firstOrcreate($data);
+        return redirect()->route('admin.categories.index');
     }
 }
