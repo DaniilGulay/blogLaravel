@@ -32,4 +32,26 @@ class PostAdminRequest extends FormRequest
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'title.required' => 'Это поле необходимо для заполнения.',
+            'title.string' => 'Данные должны соответствовать строчному типу.',
+
+            'preview_image.required' => 'Это поле необходимо для заполнения.',
+            'preview_image.file' => 'Необходимо выбрать файл',
+
+            'main_image.required' => 'Это поле необходимо для заполнения.',
+            'main_image.file' => 'Необходимо выбрать файл',
+
+            'category_id.required' => 'Это поле необходимо для заполнения.',
+            'category_id.integer' => 'Id категории должно быть числом',
+            'category_id.exists' => 'Id категории должно быть в базе данных',
+
+            'tag_ids.array' => 'Необходимо отправить массив данных',
+
+
+        ];
+    }
+
 }

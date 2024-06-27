@@ -28,7 +28,7 @@ class PostController extends Controller
 
     public function delete(Category $category)
     {
-                $category->delete();
+        $category->delete();
         return redirect()->route('admin.categories.index');
     }
 }
