@@ -25,7 +25,8 @@
                 <!-- Small boxes (Stat box) -->
                 <div class="row">
                     <div class="col-12">
-                        <form action="{{route('admin.post.update', $post->id)}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{route('admin.post.update', $post->id)}}" method="POST"
+                              enctype="multipart/form-data">
                             @csrf
                             @method('PATCH')
                             <div class="form-group w-25">
@@ -34,21 +35,24 @@
                                 <input type="text" class="form-control" name="title" placeholder="Название поста"
                                        value="{{$post->title}}">
                                 @error('title')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
+
                             <div class="form-group">
                                 <textarea id="summernote" name="content">
                                     {{$post->content}}
                                 </textarea>
                                 @error('content')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
+
                             <div class="form-group w-50">
                                 <label for="exampleInputFile">Добавить превью</label>
                                 <div class="w-50 mb-3">
-                                    <img src="{{url('storage/' . $post->preview_image)}}" alt="preview_image" class="w-50">
+                                    <img src="{{url('storage/' . $post->preview_image)}}" alt="preview_image"
+                                         class="w-50">
                                 </div>
                                 <div class="input-group">
                                     <div class="custom-file">
@@ -60,9 +64,10 @@
                                     </div>
                                 </div>
                                 @error('preview_image')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
+
                             <div class="form-group w-50">
                                 <label for="exampleInputFile">Добавить главное изображение</label>
                                 <div class="w-50 mb-3">
@@ -78,19 +83,24 @@
                                     </div>
                                 </div>
                                 @error('main_image')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
+
                             <div class="form-group w-50">
                                 <label>Выберите категорию</label>
                                 <select name="category_id" class="custom-select">
                                     @foreach($categories as $category)
                                         <option value="{{$category->id}}"
-                                            {{$category->id == $post->category_id ? 'selected' : ''}}
+                                                {{$category->id == $post->category_id ? 'selected' : ''}}
                                         >{{$category->title}}</option>
                                     @endforeach
                                 </select>
+                                @error('category_id')
+                                <div class="text-danger">{{$message}}</div>
+                                @enderror
                             </div>
+
                             <div class="form-group">
                                 <label>Тэги</label>
                                 <select class="select2" name="tag_ids[]" multiple="multiple"
@@ -98,9 +108,12 @@
                                         style="width: 100%;">
                                     @foreach($tags as $tag)
                                         <option
-                                            {{ is_array( $post->tags->pluck('id')->toArray() ) && in_array($tag->id, $post->tags->pluck('id')->toArray()) ? 'selected' : '' }} value="{{$tag->id}}">{{$tag->title}}</option>
+                                                {{ is_array( $post->tags->pluck('id')->toArray() ) && in_array($tag->id, $post->tags->pluck('id')->toArray()) ? 'selected' : '' }} value="{{$tag->id}}">{{$tag->title}}</option>
                                     @endforeach
                                 </select>
+                                @error('tag_ids')
+                                <div class="text-danger">{{$message}}</div>
+                                @enderror
                             </div>
                             <div class="form-group">
                                 <input type="submit" class="btn btn-primary" value="Обновить">

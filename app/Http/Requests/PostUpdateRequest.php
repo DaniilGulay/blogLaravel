@@ -37,6 +37,10 @@ class PostUpdateRequest extends FormRequest
             'title.required' => 'Это поле необходимо для заполнения.',
             'title.string' => 'Данные должны соответствовать строчному типу.',
 
+            'content.required' => 'Данные должны соответствовать строчному типу.',
+            'content.string' => 'Данные должны соответствовать строчному типу.',
+
+
             'preview_image.required' => 'Это поле необходимо для заполнения.',
             'preview_image.file' => 'Необходимо выбрать файл',
 
