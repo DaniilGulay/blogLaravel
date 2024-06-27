@@ -9,15 +9,6 @@ use App\Http\Requests\TagUpdateRequest;
 
 class TagController extends Controller
 {
-    public function index(Request $request)
-    {
-        return view('admin.main.index');
-    }
-
-
-
-
-
     public function show(Tag $tag)
     {
         return view('admin.tag.show', compact('tag'));

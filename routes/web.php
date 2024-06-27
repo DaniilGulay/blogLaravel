@@ -7,6 +7,7 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
 use App\Http\Requests\AdminRequest;
+use App\Http\Controllers\PostsController;
 
 
 Route::controller(SiteController::class)->group(function () {
@@ -15,7 +16,7 @@ Route::controller(SiteController::class)->group(function () {
     //Route::post('/orders', 'store');
 });
 Route::controller(AdminController::class)->group(function () {
-    Route::get('/admin', 'index');
+    Route::get('/admin', 'index')->name('admin.main');
     Route::get('/admin/categories', 'categories')->name('admin.categories.index');
     Route::get('/admin/categories/create', 'createCategories')->name('admin.categories.create');
     Route::post('/admin/categories/create', 'store')->name('admin.categories.store');
@@ -23,6 +24,10 @@ Route::controller(AdminController::class)->group(function () {
     Route::get('/admin/tag', 'tags')->name('admin.tag.index');
     Route::get('/admin/tag/create', 'createTag')->name('admin.tag.create');
     Route::post('/admin/tag/create', 'storeTag')->name('admin.tag.store');
+
+    Route::get('/admin/post', 'posts')->name('admin.post.index');
+    Route::get('/admin/post/create', 'createPost')->name('admin.post.create');
+    Route::post('/admin/post/create', 'storePost')->name('admin.post.store');
 });
 Route::group([['namespace' => 'Category', 'prefix' => 'categories']], function () {
     Route::get('/admin/categories/{category}', [PostController::class, 'show'])->name('admin.category.show');
@@ -36,6 +41,13 @@ Route::group([['namespace' => 'tag', 'prefix' => 'tags']], function () {
     Route::get('/admin/tag/{tag}/edit', [TagController::class, 'edit'])->name('admin.tag.edit');
     Route::patch('/admin/tag/{tag}', [TagController::class, 'update'])->name('admin.tag.update');
     Route::delete('/admin/tag/{tag}', [TagController::class, 'delete'])->name('admin.tag.delete');
+});
+
+Route::group([['namespace' => 'post', 'prefix' => 'posts']], function () {
+    Route::get('/admin/post/{post}', [PostsController::class, 'show'])->name('admin.post.show');
+    Route::get('/admin/post/{post}/edit', [PostsController::class, 'edit'])->name('admin.post.edit');
+    Route::patch('/admin/post/{post}', [PostsController::class, 'update'])->name('admin.post.update');
+    Route::delete('/admin/post/{post}', [PostsController::class, 'delete'])->name('admin.post.delete');
 });
 Auth::routes();
 

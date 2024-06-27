@@ -1,2 +1,5 @@
 2024/06/13 07:30:04 [notice] 42#42: signal process started
 2024/06/18 05:17:58 [emerg] 1#1: host not found in upstream "app" in /etc/nginx/sites-enabled/laravel.local.conf:29
+2024/06/27 04:36:56 [error] 25#25: *96 client intended to send too large body: 1899204 bytes, client: 172.29.0.1, server: laravel.local, request: "POST /admin/post/create HTTP/1.1", host: "laravel.local", referrer: "http://laravel.local/admin/post/create"
+2024/06/27 04:41:17 [error] 24#24: *112 client intended to send too large body: 1899129 bytes, client: 172.29.0.1, server: laravel.local, request: "POST /admin/post/create HTTP/1.1", host: "laravel.local", referrer: "http://laravel.local/admin/post/create"
+2024/06/27 04:51:59 [notice] 36#36: signal process started

@@ -9,11 +9,17 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{asset('plugins/select2/css/select2.min.css')}}">
+
     <link rel="stylesheet" href="{{asset('plugins/fontawesome-free/css/all.min.css')}} ">
     <!-- Ionicons -->
     <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
 
     <link rel="stylesheet" href="{{asset('dist/css/adminlte.min.css')}}">
+
+
+
+    <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
 
     <link rel="stylesheet" href="{{asset('plugins/overlayScrollbars/css/OverlayScrollbars.min.css')}}">
 
@@ -59,7 +65,13 @@
 <script src="{{asset('plugins/jquery/jquery.min.js')}}"></script>
 <!-- jQuery UI 1.11.4 -->
 <script src="{{asset('plugins/jquery-ui/jquery-ui.min.js')}}"></script>
-<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+
+<script src="{{asset('plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+
+<script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+
+<script src="{{asset('plugins/summernote/summernote-bs4.min.js')}}"></script>
+
 <script>
     $.widget.bridge('uibutton', $.ui.button)
 </script>
@@ -68,10 +80,35 @@
 
 <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
 
+<script src="{{asset('plugins/bs-custom-file-input/bs-custom-file-input.min.js')}}"></script>
+
 <script src="{{asset('plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js')}}"></script>
 
 <script src="{{asset('dist/js/adminlte.js')}}"></script>
 
-
+<script>
+    $(document).ready(function (){
+       $('#summernote').summernote({
+           toolbar: [
+               // [groupName, [list of button]]
+               ['style', ['bold', 'italic', 'underline', 'clear']],
+               ['font', ['strikethrough', 'superscript', 'subscript']],
+               ['fontsize', ['fontsize']],
+               ['color', ['color']],
+               ['para', ['ul', 'ol', 'paragraph']],
+               ['height', ['height']]
+           ]
+       });
+    });
+    $(function () {
+        bsCustomFileInput.init();
+    });
+    $('.select2').select2()
+</script>
+<style>
+    .custom-file-input:lang(en)~.custom-file-label::after {
+        content: "...";
+    }
+</style>
 </body>
 </html>
