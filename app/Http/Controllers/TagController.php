@@ -9,6 +9,26 @@ use App\Http\Requests\TagUpdateRequest;
 
 class TagController extends Controller
 {
+    public function tags()
+    {
+        $tags = Tag::all();
+        return view('admin.tag.index', compact('tags'));
+    }
+
+    public function create()
+    {
+        return view('admin.tag.create');
+    }
+
+    public function store(TagAdminRequest $request)
+    {
+        $token = $request->session()->token();
+        $token = csrf_token();
+        $data = $request->validated();
+        Tag::firstOrcreate($data);
+        return redirect()->route('admin.tag.index');
+    }
+
     public function show(Tag $tag)
     {
         return view('admin.tag.show', compact('tag'));

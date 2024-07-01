@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\SiteController;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
-use App\Http\Requests\AdminRequest;
 use App\Http\Controllers\PostsController;
+use App\Http\Controllers\CategoryController;
 
 
 Route::controller(SiteController::class)->group(function () {
@@ -15,43 +15,57 @@ Route::controller(SiteController::class)->group(function () {
     //используется для несколько добавлений action'ов в контролере
     //Route::post('/orders', 'store');
 });
-Route::controller(AdminController::class)->group(function () {
-    Route::get('/admin', 'index')->name('admin.main');
-    Route::get('/admin/categories', 'categories')->name('admin.categories.index');
-    Route::get('/admin/categories/create', 'createCategories')->name('admin.categories.create');
-    Route::post('/admin/categories/create', 'store')->name('admin.categories.store');
 
-    Route::get('/admin/tag', 'tags')->name('admin.tag.index');
-    Route::get('/admin/tag/create', 'createTag')->name('admin.tag.create');
-    Route::post('/admin/tag/create', 'storeTag')->name('admin.tag.store');
+Route::prefix('admin')->as('admin.')->group(function () {
+    Route::controller(AdminController::class)->group(function () {
+        Route::get('/', 'index')->name('main');
+
+        Route::prefix('categories')->as('categories.')->group(function () {
+            Route::controller(CategoryController::class)->group(function () {
+                Route::get('/', 'categories')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/create', 'store')->name('store');
+                Route::get('/{category}', 'show')->name('show');
+                Route::get('/{category}/edit', 'edit')->name('edit');
+                Route::patch('/{category}', 'update')->name('update');
+                Route::delete('/{category}', 'delete')->name('delete');
+            });
+        });
+        Route::prefix('tag')->as('tag.')->group(function () {
+            Route::controller(TagController::class)->group(function () {
+                Route::get('/', 'tags')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/create', 'store')->name('store');
+                Route::get('/{tag}', 'show')->name('show');
+                Route::get('/{tag}/edit', 'edit')->name('edit');
+                Route::patch('/{tag}', 'update')->name('update');
+                Route::delete('/{tag}', 'delete')->name('delete');
+            });
+        });
+        Route::prefix('post')->as('post.')->group(function () {
+            Route::controller(PostsController::class)->group(function () {
+                Route::get('/', 'posts')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/create', 'store')->name('store');
+                Route::get('/{post}', 'show')->name('show');
+                Route::get('/{post}/edit', 'edit')->name('edit');
+                Route::patch('/{post}', 'update')->name('update');
+                Route::delete('/{post}', 'delete')->name('delete');
+            });
+        });
+        Route::prefix('user')->as('user.')->group(function () {
+            Route::controller(UserController::class)->group(function () {
+                Route::get('/', 'user')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/create', 'store')->name('store');
+                Route::get('/{user}', 'show')->name('show');
+                Route::get('/{user}/edit', 'edit')->name('edit');
+                Route::patch('/{user}', 'update')->name('update');
+                Route::delete('/{user}', 'delete')->name('delete');
+            });
+        });
+    });
 });
-Route::group([['namespace' => 'Category', 'prefix' => 'categories']], function () {
-    Route::get('/admin/categories/{category}', [PostController::class, 'show'])->name('admin.category.show');
-    Route::get('/admin/categories/{category}/edit', [PostController::class, 'edit'])->name('admin.category.edit');
-    Route::patch('/admin/categories/{category}', [PostController::class, 'update'])->name('admin.category.update');
-    Route::delete('/admin/categories/{category}', [PostController::class, 'delete'])->name('admin.category.delete');
-});
-
-Route::group([['namespace' => 'tag', 'prefix' => 'tags']], function () {
-    Route::get('/admin/tag/{tag}', [TagController::class, 'show'])->name('admin.tag.show');
-    Route::get('/admin/tag/{tag}/edit', [TagController::class, 'edit'])->name('admin.tag.edit');
-    Route::patch('/admin/tag/{tag}', [TagController::class, 'update'])->name('admin.tag.update');
-    Route::delete('/admin/tag/{tag}', [TagController::class, 'delete'])->name('admin.tag.delete');
-});
-
-Route::get('/admin/post', [PostsController::class, 'posts'])->name('admin.post.index');
-Route::get('/admin/post/create', [PostsController::class, 'createPost'])->name('admin.post.create');
-Route::post('/admin/post/create', [PostsController::class, 'storePost'])->name('admin.post.store');
-
-Route::group([['namespace' => 'post', 'prefix' => 'posts']], function () {
-    Route::get('/admin/post/{post}', [PostsController::class, 'show'])->name('admin.post.show');
-    Route::get('/admin/post/{post}/edit', [PostsController::class, 'edit'])->name('admin.post.edit');
-    Route::patch('/admin/post/{post}', [PostsController::class, 'update'])->name('admin.post.update');
-    Route::delete('/admin/post/{post}', [PostsController::class, 'delete'])->name('admin.post.delete');
-});
-
-
-
 
 Auth::routes();
 

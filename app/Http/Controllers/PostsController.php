@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Tag;
 use App\Models\Post;
 use App\Models\Category;
-use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\PostAdminRequest;
 use App\Http\Requests\PostUpdateRequest;
 
@@ -17,14 +16,14 @@ class PostsController extends BaseController
         return view('admin.post.index', compact('posts'));
     }
 
-    public function createPost()
+    public function create()
     {
         $categories = Category::all();
         $tags = Tag::all();
         return view('admin.post.create', compact('categories', 'tags'));
     }
 
-    public function storePost(PostAdminRequest $request)
+    public function store(PostAdminRequest $request)
     {
         $data = $request->validated();
         $this->service->store($data);
