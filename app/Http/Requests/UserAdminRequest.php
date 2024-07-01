@@ -22,39 +22,10 @@ class UserAdminRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string',
-            'content' => 'required|string',
-            'preview_image' => 'required|file',
-            'main_image' => 'required|file',
-            'category_id' => 'required|integer|exists:categories,id',
-            'tag_ids' => 'nullable|array',
-            'tag_ids.*' => 'nullable|integer|exists:tags,id',
-        ];
-    }
-
-    public function messages()
-    {
-        return [
-            'title.required' => 'Это поле необходимо для заполнения.',
-            'title.string' => 'Данные должны соответствовать строчному типу.',
-
-            'content.required' => 'Данные должны соответствовать строчному типу.',
-            'content.string' => 'Данные должны соответствовать строчному типу.',
-
-            'preview_image.required' => 'Это поле необходимо для заполнения.',
-            'preview_image.file' => 'Необходимо выбрать файл',
-
-            'main_image.required' => 'Это поле необходимо для заполнения.',
-            'main_image.file' => 'Необходимо выбрать файл',
-
-            'category_id.required' => 'Это поле необходимо для заполнения.',
-            'category_id.integer' => 'Id категории должно быть числом',
-            'category_id.exists' => 'Id категории должно быть в базе данных',
-
-            'tag_ids.array' => 'Необходимо отправить массив данных',
-
+            'name' => 'required|string',
+            'email' => 'required|string|email',
+            'password' => 'required|string',
 
         ];
     }
-
 }

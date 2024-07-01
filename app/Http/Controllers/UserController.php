@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\UserAdminRequest;
 use App\Http\Requests\UserUpdateRequest;
 
@@ -23,8 +24,9 @@ class UserController extends Controller
     public function store(UserAdminRequest $request)
     {
         $data = $request->validated();
-        User::firstOrcreate($data);
-        return redirect()->route('admin.categories.index');
+        $data['password'] = Hash::make($data['password']);
+        User::firstOrcreate(['email' => $data['password']], $data);
+        return redirect()->route('admin.user.index');
     }
 
     public function show(User $user)
@@ -35,7 +37,6 @@ class UserController extends Controller
     public function edit(User $user)
     {
         return view('admin.user.edit', compact('user'));
-
     }
 
     public function update(UserUpdateRequest $request, User $user)
@@ -48,9 +49,9 @@ class UserController extends Controller
         return view('admin.user.show', compact('user'));
     }
 
-    public function delete( $post)
+    public function delete(User $user)
     {
-        $post->delete();
+        $user->delete();
         return redirect()->route('admin.user.index');
     }
 }

@@ -31,8 +31,17 @@
                             <div class="form-group">
                                 <label>Название</label>
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                <input type="text" class="form-control" name="name" placeholder="Имя пользователя" value="{{$user->name}}">
+                                <input type="text" class="form-control" name="name" placeholder="Имя пользователя"
+                                       value="{{$user->name}}">
                                 @error('name')
+                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label>Имя</label>
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                <input type="text" value="{{$user->email}}" class="form-control" name="email" placeholder="Email">
+                                @error('email')
                                 <div class="text-danger">Это поле необходимо заполнить</div>
                                 @enderror
                             </div>

@@ -28,10 +28,28 @@
                         <form action="{{route('admin.user.create')}}" method="POST" class="w-25">
                             @csrf
                             <div class="form-group">
-                                <label>Название</label>
+                                <label>Имя</label>
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                <input type="text" class="form-control" name="name" placeholder="Название категории">
+                                <input type="text" class="form-control" name="name" placeholder="Имя пользователя">
                                 @error('name')
+                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label>Имя</label>
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                <input type="text" class="form-control" name="email" placeholder="Email">
+                                @error('email')
+                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label>Имя</label>
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                <input type="text" class="form-control" name="password" placeholder="Пароль">
+                                @error('password')
                                 <div class="text-danger">Это поле необходимо заполнить</div>
                                 @enderror
                             </div>
