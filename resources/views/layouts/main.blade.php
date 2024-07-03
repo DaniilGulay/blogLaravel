@@ -58,7 +58,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="#">Download</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary" href="{{route('admin.main')}}">Войти</a>
+                    </li>
+
                 </ul>
+
             </div>
         </nav>
     </div>

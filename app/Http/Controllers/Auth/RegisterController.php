@@ -28,8 +28,10 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
-
+    protected $redirectTo = '/';
+    private function middleware(string $string)
+    {
+    }
     /**
      * Create a new controller instance.
      *
@@ -69,4 +71,6 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
     }
+
+
 }

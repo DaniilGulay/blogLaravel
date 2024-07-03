@@ -32,25 +32,32 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                                 <input type="text" class="form-control" name="name" placeholder="Имя пользователя">
                                 @error('name')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
 
                             <div class="form-group">
-                                <label>Имя</label>
+                                <label>Почта</label>
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                                 <input type="text" class="form-control" name="email" placeholder="Email">
                                 @error('email')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
 
-                            <div class="form-group">
-                                <label>Имя</label>
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                <input type="text" class="form-control" name="password" placeholder="Пароль">
-                                @error('password')
-                                <div class="text-danger">Это поле необходимо заполнить</div>
+
+
+                            <div class="form-group w-50">
+                                <label>Выберите роль</label>
+                                <select name="role" class="custom-select">
+                                    @foreach($roles as $id => $role)
+                                        <option value="{{$id}}"
+                                                {{$id == old('role') ? 'selected' : ''}}
+                                        >{{$role}}</option>
+                                    @endforeach
+                                </select>
+                                @error('role')
+                                <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
                             <input type="submit" class="btn btn-primary" value="Добавить">

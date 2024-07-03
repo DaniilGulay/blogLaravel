@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Couchbase\Role;
 use App\Models\User;
+use Illuminate\Support\Str;
+use App\Mail\User\PasswordMail;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Auth\Events\Registered;
 use App\Http\Requests\UserAdminRequest;
 use App\Http\Requests\UserUpdateRequest;
 
@@ -18,14 +23,18 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('admin.user.create');
+        $roles = User::getRoles();
+        return view('admin.user.create', compact('roles'));
     }
 
     public function store(UserAdminRequest $request)
     {
         $data = $request->validated();
-        $data['password'] = Hash::make($data['password']);
-        User::firstOrcreate(['email' => $data['password']], $data);
+        $password = Str::random(10);
+        $data['password'] = Hash::make($password);
+        $user = User::firstOrcreate(['email' => $data['email']], $data);
+        Mail::to($data['email'])->send(new PasswordMail($password));
+        event(new Registered($user));
         return redirect()->route('admin.user.index');
     }
 
@@ -36,7 +45,8 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        return view('admin.user.edit', compact('user'));
+        $roles = User::getRoles();
+        return view('admin.user.edit', compact('user', 'roles'));
     }
 
     public function update(UserUpdateRequest $request, User $user)

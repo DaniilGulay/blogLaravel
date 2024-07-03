@@ -15,9 +15,8 @@ Route::controller(SiteController::class)->group(function () {
     //используется для несколько добавлений action'ов в контролере
     //Route::post('/orders', 'store');
 });
-
-Route::prefix('admin')->as('admin.')->group(function () {
-    Route::controller(AdminController::class)->group(function () {
+Route::group(['prefix'=> 'admin', 'middleware' => ['auth','admin', 'verified']], function () {
+    Route::controller(AdminController::class)->as('admin.')->group(function () {
         Route::get('/', 'index')->name('main');
 
         Route::prefix('categories')->as('categories.')->group(function () {
@@ -67,6 +66,6 @@ Route::prefix('admin')->as('admin.')->group(function () {
     });
 });
 
-Auth::routes();
+Auth::routes(['verify' => true]);
 
 
