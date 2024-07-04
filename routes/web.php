@@ -14,9 +14,7 @@ use App\Http\Controllers\CommentController;
 
 
 Route::controller(SiteController::class)->group(function () {
-    Route::get('/', 'index');
-    //используется для несколько добавлений action'ов в контролере
-    //Route::post('/orders', 'store');
+    Route::get('/', 'index')->name('main.index');
 });
 
 Route::group(['prefix' => 'personal', 'middleware' => ['auth', 'verified']], function () {
