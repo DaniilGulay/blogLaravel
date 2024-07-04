@@ -28,6 +28,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('posts', function (Blueprint $table) {
+            $table->dropForeign('post_category_fk');
+            $table->dropIndex('post_category_idx');
+        });
         Schema::dropIfExists('posts');
     }
 };

@@ -7,7 +7,10 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PostsController;
+use App\Http\Controllers\LikedController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\CommentController;
 
 
 Route::controller(SiteController::class)->group(function () {
@@ -15,7 +18,29 @@ Route::controller(SiteController::class)->group(function () {
     //используется для несколько добавлений action'ов в контролере
     //Route::post('/orders', 'store');
 });
-Route::group(['prefix'=> 'admin', 'middleware' => ['auth','admin', 'verified']], function () {
+
+Route::group(['prefix' => 'personal', 'middleware' => ['auth', 'verified']], function () {
+    Route::controller(PersonalController::class)->as('personal.')->group(function () {
+        Route::get('/', 'index')->name('main');
+
+        Route::prefix('liked')->as('liked.')->group(function () {
+            Route::controller(LikedController::class)->group(function () {
+                Route::get('/', 'liked')->name('index');
+                Route::delete('/{post}', 'delete')->name('delete');
+            });
+        });
+        Route::prefix('comment')->as('comment.')->group(function () {
+            Route::controller(CommentController::class)->group(function () {
+                Route::get('/', 'comment')->name('index');
+                Route::get('/{comment}/edit', 'edit')->name('edit');
+                Route::patch('/{comment}', 'update')->name('update');
+                Route::delete('/{comment}', 'delete')->name('delete');
+            });
+        });
+    });
+});
+
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'verified']], function () {
     Route::controller(AdminController::class)->as('admin.')->group(function () {
         Route::get('/', 'index')->name('main');
 

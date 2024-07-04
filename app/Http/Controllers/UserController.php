@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Couchbase\Role;
 use App\Models\User;
+use App\Jobs\StoreUserJob;
 use Illuminate\Support\Str;
 use App\Mail\User\PasswordMail;
 use Illuminate\Routing\Controller;
@@ -30,11 +31,9 @@ class UserController extends Controller
     public function store(UserAdminRequest $request)
     {
         $data = $request->validated();
-        $password = Str::random(10);
-        $data['password'] = Hash::make($password);
-        $user = User::firstOrcreate(['email' => $data['email']], $data);
-        Mail::to($data['email'])->send(new PasswordMail($password));
-        event(new Registered($user));
+
+        StoreUserJob::dispatch($data);
+
         return redirect()->route('admin.user.index');
     }
 
