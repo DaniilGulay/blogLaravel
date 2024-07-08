@@ -8,13 +8,38 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\LikedController;
+use App\Http\Controllers\SingleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\SingleLikesController;
+use App\Http\Controllers\SelectCategoryController;
 
 
 Route::controller(SiteController::class)->group(function () {
     Route::get('/', 'index')->name('main.index');
+});
+Route::group(['prefix' => 'posts'], function () {
+    Route::controller(SingleController::class)->group(function () {
+        Route::get('/', 'index')->name('post.index');
+        Route::get('/{post}', 'show')->name('post.show');
+
+        Route::group(['prefix' => '{post}'], function () {
+            Route::post('/', [SingleController::class, 'store'])->name('post.comments.store');
+        });
+        Route::group(['prefix' => '{post}/likes'], function () {
+            Route::post('/', [SingleLikesController::class, 'store'])->name('post.likes.store');
+        });
+    });
+});
+
+Route::group(['prefix' => 'categories'], function () {
+    Route::controller(SelectCategoryController::class)->group(function () {
+        Route::get('/', 'index')->name('category.index');
+    });
+    Route::group(['prefix' => '{category}/posts'], function () {
+        Route::get('/', [SelectCategoryController::class, 'show'])->name('category.post.index');
+    });
 });
 
 Route::group(['prefix' => 'personal', 'middleware' => ['auth', 'verified']], function () {

@@ -22,19 +22,29 @@
                     aria-controls="collapsibleNavId" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="edicaMainNav">
-                <ul class="navbar-nav mx-auto mt-2 mt-lg-0">
+            <div class="collapse navbar-collapse " id="edicaMainNav">
+                <ul class="navbar-nav mx-auto mt-2 mt-lg-0 d-flex justify-content-between">
                     <li class="nav-item">
                         <a class="nav-link" href="{{route('main.index')}}">Блог</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{route('category.index')}}">Категории</a>
+                    </li>
+
+
+                    @auth()
+                        <a class="nav-link" href="{{route('admin.main')}}">Личный кабинет</a>
+                        <a class="btn btn-outline-primary" href="{{route('logout')}}">Выйти</a>
+                    @endauth
                 </ul>
                 <ul class="navbar-nav mt-2 mt-lg-0">
                     <li class="nav-item">
-                        <a class="btn btn-outline-primary" href="{{route('admin.main')}}">Войти</a>
+
+                        @guest()
+                            <a class="btn btn-outline-primary" href="{{route('personal.main')}}">Войти</a>
+                        @endguest
                     </li>
-
                 </ul>
-
             </div>
         </nav>
     </div>
