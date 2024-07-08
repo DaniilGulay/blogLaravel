@@ -18,7 +18,7 @@
                     </div>
                 </div>
             </section>
-            <section class="py-3">
+            <section class="py-3 d-flex justify-content-end">
                 @auth()
                     <form action="{{route('post.likes.store', $post->id)}}" method="POST">
                         @csrf
@@ -29,12 +29,12 @@
                         </button>
                     </form>
                 @endauth
-                    @guest()
-                        <div>
-                            <span> {{$post->liked_users_count}}</span>
-                            <i class="far fa-heart"></i>
-                        </div>
-                    @endguest
+                @guest()
+                    <div>
+                        <span> {{$post->liked_users_count}}</span>
+                        <i class="far fa-heart"></i>
+                    </div>
+                @endguest
             </section>
 
             <div class="row">
@@ -56,8 +56,7 @@
                         </section>
                     @endif
                     <section class="comment-list mb-5">
-                        <h2 class="section-title mb-5" data-aos="fade-up">Комментарии ({{$post->comments->count()}}
-                            )</h2>
+                        <h2 class="section-title mb-5" data-aos="fade-up">Комментарии ({{$post->comments->count()}})</h2>
                         @foreach($post->comments as $comment)
                             <div class="comment-text mb-3">
                               <span class="username">

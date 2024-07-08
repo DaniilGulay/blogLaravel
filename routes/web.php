@@ -9,9 +9,9 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\LikedController;
 use App\Http\Controllers\SingleController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PersonalController;
-use App\Http\Controllers\CommentController;
 use App\Http\Controllers\SingleLikesController;
 use App\Http\Controllers\SelectCategoryController;
 
