@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use App\Models\Post;
-use App\Models\Comment;
+use App\Models\Category;
 use Illuminate\Http\Request;
-use App\Http\Requests\StoreCommentUpdateRequest;
+
 
 class SingleController extends Controller
 {
@@ -15,10 +15,11 @@ class SingleController extends Controller
      */
     public function index(Request $request)
     {
-        $posts = Post::paginate(6);
-        $randomPosts = Post::get()->random(4);
-        $likedPosts = Post::withCount('likedUsers')->orderBy('liked_users_count', 'DESC')->get()->take(4);
-        return view('post.index', compact('posts', 'randomPosts', 'likedPosts'));
+        $posts = Post::paginate(4);
+        $categories = Category::all();
+        $randomPosts = Post::get()->random(2);
+
+        return view('post.index', compact('posts', 'randomPosts', 'categories'));
     }
 
     public function show(Post $post)
@@ -32,12 +33,5 @@ class SingleController extends Controller
         return view('post.show', compact('post', 'date', 'relatedPosts'));
     }
 
-    public function store(Post $post, StoreCommentUpdateRequest $request)
-    {
-        $data = $request->validated();
-        $data['user_id'] = auth()->user()->id;
-        $data['post_id'] = $post->id;
-        Comment::create($data);
-        return redirect()->route('post.show', $post->id);
-    }
+
 }

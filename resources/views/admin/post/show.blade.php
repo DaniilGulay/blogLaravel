@@ -51,6 +51,14 @@
                                         <td>Название</td>
                                         <td>{{$post->title}}</td>
                                     </tr>
+                                    <tr>
+                                        <td>Картинка на превью</td>
+                                        <td class="w-50"><img class="w-50" src="{{ asset( $post->preview_image) }}"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Главная картинка</td>
+                                        <td class="w-50"><img class="w-50" src="{{asset($post->main_image)}}"></td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>

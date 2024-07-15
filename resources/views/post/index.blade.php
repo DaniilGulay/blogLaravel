@@ -8,30 +8,13 @@
                 <div class="row">
                     @foreach($posts as $post)
                         <div class="col-md-4 fetured-post blog-post" data-aos="fade-up">
-                            <div class="blog-post-thumbnail-wrapper">
-                                <img src="{{url('storage/', $post->preview_image)}} " alt="blog post">
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <p class="blog-post-category">{{$post->category->title}}</p>
-
-                                @auth()
-                                    <form action="{{route('post.likes.store', $post->id)}}" method="POST">
-                                        @csrf
-                                        <span> {{$post->liked_users_count}}</span>
-                                        <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                        <button type="submit" class="border-0 bg-transparent">
-                                            <i class="fa{{auth()->user()->likedPosts->contains($post->id) ? 's' : 'r'}} fa-heart"></i>
-                                        </button>
-                                    </form>
-                                @endauth
-                                @guest()
-                                    <div>
-                                        <span> {{$post->liked_users_count}}</span>
-                                        <i class="far fa-heart"></i>
-                                    </div>
-                                @endguest
-                            </div>
                             <a href="{{route('post.show', $post->id)}}" class="blog-post-permalink">
+                                <div class="blog-post-thumbnail-wrapper">
+                                    <img src="{{asset($post->preview_image)}} " alt="blog post">
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <p class="blog-post-category">{{$post->category->title}}</p>
+                                </div>
                                 <h6 class="blog-post-title">{{$post->title}}</h6>
                             </a>
                         </div>
@@ -51,30 +34,13 @@
                         <div class="row blog-post-row">
                             @foreach($randomPosts as $post)
                                 <div class="col-md-6 blog-post" data-aos="fade-up">
-                                    <div class="blog-post-thumbnail-wrapper">
-                                        <img src="{{url('storage/', $post->preview_image)}} " alt="blog post">
-                                    </div>
-                                    <div class="d-flex justify-content-between">
-                                        <p class="blog-post-category">{{$post->category->title}}</p>
-
-                                        @auth()
-                                            <form action="{{route('post.likes.store', $post->id)}}" method="POST">
-                                                @csrf
-                                                <span> {{$post->liked_users_count}}</span>
-                                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                                <button type="submit" class="border-0 bg-transparent">
-                                                    <i class="fa{{auth()->user()->likedPosts->contains($post->id) ? 's' : 'r'}} fa-heart"></i>
-                                                </button>
-                                            </form>
-                                        @endauth
-                                        @guest()
-                                            <div>
-                                                <span> {{$post->liked_users_count}}</span>
-                                                <i class="far fa-heart"></i>
-                                            </div>
-                                        @endguest
-                                    </div>
                                     <a href="{{route('post.show', $post->id)}}" class="blog-post-permalink">
+                                        <div class="blog-post-thumbnail-wrapper">
+                                            <img src="{{asset($post->preview_image)}} " alt="blog post">
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="blog-post-category">{{$post->category->title}}</p>
+                                        </div>
                                         <h6 class="blog-post-title">{{$post->title}}</h6>
                                     </a>
                                 </div>
@@ -86,23 +52,31 @@
 
 
                     <div class="widget widget-post-list">
-                        <h5 class="widget-title">Популярные посты</h5>
-                        <ul class="post-list">
-                            @foreach($likedPosts as $post)
-                                <li class="post">
-                                    <a href="{{route('post.show', $post->id)}}" class="post-permalink media">
-                                        <img src="{{url('storage/', $post->preview_image)}}" alt="blog post">
-                                        <div class="media-body">
-                                            <h6 class="post-title">{{$post->title}}</h6>
-                                        </div>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
+                        {{--                        <h5 class="widget-title">Популярные посты</h5>--}}
+                        {{--                        <ul class="post-list">--}}
+                        {{--                            @foreach($likedPosts as $post)--}}
+                        {{--                                <li class="post">--}}
+                        {{--                                    <a href="{{route('post.show', $post->id)}}" class="post-permalink media">--}}
+                        {{--                                        <img src="{{asset( $post->preview_image)}}" alt="blog post">--}}
+                        {{--                                        <div class="media-body">--}}
+                        {{--                                            <h6 class="post-title">{{$post->title}}</h6>--}}
+                        {{--                                        </div>--}}
+                        {{--                                    </a>--}}
+                        {{--                                </li>--}}
+                        {{--                            @endforeach--}}
+                        {{--                        </ul>--}}
                     </div>
                     <div class="widget">
-                        <h5 class="widget-title">Categories</h5>
-                        <img src="{{asset('assets/images/blog_widget_categories.jpg')}}" alt="categories" class="w-100">
+                        <h5 class="widget-title">Категории</h5>
+                        <div>
+                            <ul>
+                                @foreach($categories as $category)
+                                    <li>
+                                        <a href="{{route('category.post.index', $category->id)}}">{{$category->title}}</a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>

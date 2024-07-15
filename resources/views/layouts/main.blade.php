@@ -30,20 +30,6 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{route('category.index')}}">Категории</a>
                     </li>
-
-
-                    @auth()
-                        <a class="nav-link" href="{{route('admin.main')}}">Личный кабинет</a>
-                        <a class="btn btn-outline-primary" href="{{route('logout')}}">Выйти</a>
-                    @endauth
-                </ul>
-                <ul class="navbar-nav mt-2 mt-lg-0">
-                    <li class="nav-item">
-
-                        @guest()
-                            <a class="btn btn-outline-primary" href="{{route('personal.main')}}">Войти</a>
-                        @endguest
-                    </li>
                 </ul>
             </div>
         </nav>

@@ -20,11 +20,59 @@
 
     <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
 
+    <link rel="stylesheet" href="{{asset('plugins/cropper/cropper.min.css')}}">
+
     <link rel="stylesheet" href="{{asset('plugins/overlayScrollbars/css/OverlayScrollbars.min.css')}}">
 
     <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
 
 </head>
+<style type="text/css">
+    body {
+        background: #f7fbf8;
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 23px;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    .preview {
+        text-align: center;
+        overflow: hidden;
+        width: 160px;
+        height: 160px;
+        margin: 10px;
+        border: 1px solid red;
+    }
+    .main_preview {
+        text-align: center;
+        overflow: hidden;
+        width: 160px;
+        height: 160px;
+        margin: 10px;
+        border: 1px solid red;
+    }
+
+    input {
+        margin-top: 40px;
+    }
+
+    .section {
+        margin-top: 150px;
+        background: #fff;
+        padding: 50px 30px;
+    }
+
+    .modal-lg {
+        max-width: 1000px !important;
+    }
+</style>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 
@@ -83,6 +131,8 @@
 
 <script src="{{asset('plugins/summernote/summernote-bs4.min.js')}}"></script>
 
+<script src="{{asset('plugins/cropper/cropper.min.js')}}"></script>
+
 <script>
     $.widget.bridge('uibutton', $.ui.button)
 </script>
@@ -114,7 +164,150 @@
     $(function () {
         bsCustomFileInput.init();
     });
-    $('.select2').select2()
+    $('.select2').select2();
+
+
+    var $modal = $('#modal');
+    var $mainModal = $('#main_modal');
+    var image = document.getElementById('image');
+    var mainImage = document.getElementById('principal_image');
+    var cropper;
+
+    /*------------------------------------------
+    --------------------------------------------
+    Событие смены изображения
+    --------------------------------------------
+    --------------------------------------------*/
+    $("body").on("change", ".image", function (e) {
+        var files = e.target.files;
+        var done = function (url) {
+            image.src = url;
+            $modal.modal('show');
+        };
+
+        var reader;
+        var file;
+        var url;
+
+        if (files && files.length > 0) {
+            file = files[0];
+
+            if (URL) {
+                done(URL.createObjectURL(file));
+            } else if (FileReader) {
+                reader = new FileReader();
+                reader.onload = function (e) {
+                    done(reader.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    });
+
+    $("body").on("change", ".principal_image", function (e) {
+        var files = e.target.files;
+        var done = function (url) {
+            mainImage.src = url;
+            $mainModal.modal('show');
+        };
+
+        var mainReader;
+        var mainFile;
+        var url;
+
+        if (files && files.length > 0) {
+            mainFile = files[0];
+
+            if (URL) {
+                done(URL.createObjectURL(mainFile));
+            } else if (FileReader) {
+                mainReader = new FileReader();
+                mainReader.onload = function (e) {
+                    done(mainReader.result);
+                };
+                mainReader.readAsDataURL(mainFile);
+            }
+        }
+    });
+
+    /*------------------------------------------
+    --------------------------------------------
+    Показать модель Событие
+    --------------------------------------------
+    --------------------------------------------*/
+    $modal.on('shown.bs.modal', function () {
+        cropper = new Cropper(image, {
+            aspectRatio: 0,
+            viewMode: 3,
+            preview: '.preview'
+        });
+    }).on('hidden.bs.modal', function () {
+        cropper.destroy();
+        cropper = null;
+    });
+
+
+    $mainModal.on('shown.bs.modal', function () {
+        cropper = new Cropper(mainImage, {
+            aspectRatio: 0,
+            viewMode: 3,
+            preview: '.main_preview'
+        });
+    }).on('hidden.bs.modal', function () {
+        cropper.destroy();
+        cropper = null;
+    });
+
+    /*------------------------------------------
+    --------------------------------------------
+    Событие нажатия кнопки обрезки
+    --------------------------------------------
+    --------------------------------------------*/
+    $("#crop").click(function () {
+        canvas = cropper.getCroppedCanvas({
+            Width: 200,
+            Height: 200,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+        });
+
+        canvas.toBlob(function (blob) {
+            url = URL.createObjectURL(blob);
+            var reader = new FileReader();
+            reader.readAsDataURL(blob);
+            reader.onloadend = function () {
+                var base64data = reader.result;
+                $("input[name='preview_image_base64']").val(base64data);
+                $(".show-image").show();
+                $(".show-image").attr("src", base64data);
+                $("#modal").modal('toggle');
+            }
+        });
+    });
+
+    $("#main_crop").click(function () {
+        canvas = cropper.getCroppedCanvas({
+            width: 200,
+            height: 200,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+        });
+
+        canvas.toBlob(function (blob) {
+            url = URL.createObjectURL(blob);
+            var mainReader = new FileReader();
+            mainReader.readAsDataURL(blob);
+            mainReader.onloadend = function () {
+                var mainBase64data = mainReader.result;
+                $("input[name='main_image_base64']").val(mainBase64data);
+                $(".show-image-main").show();
+                $(".show-image-main").attr("src", mainBase64data);
+                $("#main_modal").modal('toggle');
+            }
+        });
+    });
+
+
 </script>
 <style>
     .custom-file-input:lang(en) ~ .custom-file-label::after {

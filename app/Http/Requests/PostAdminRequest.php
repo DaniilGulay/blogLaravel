@@ -24,6 +24,8 @@ class PostAdminRequest extends FormRequest
         return [
             'title' => 'required|string',
             'content' => 'required|string',
+            'preview_image_base64' => 'required|string',
+            'main_image_base64' => 'required|string',
             'preview_image' => 'required|file',
             'main_image' => 'required|file',
             'category_id' => 'required|integer|exists:categories,id',

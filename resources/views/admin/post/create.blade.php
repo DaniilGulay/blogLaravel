@@ -49,11 +49,43 @@
                                 <label for="exampleInputFile">Добавить превью</label>
                                 <div class="input-group">
                                     <div class="custom-file">
-                                        <input type="file" class="custom-file-input" name="preview_image">
-                                        <label class="custom-file-label">Выберите изображение</label>
+                                        <input type="file" class="image" name="preview_image">
+                                        <input type="hidden" id="preview_image_base64" name="preview_image_base64">
                                     </div>
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">Загрузка</span>
+                                    <div class="modal fade" id="modal" tabindex="-1" role="dialog"
+                                         aria-labelledby="modalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="modalLabel">Обрежьте картинку как Вам
+                                                        необходимо</h5>
+                                                    <button type="button" class="close" data-dismiss="modal"
+                                                            aria-label="Close">
+                                                        <span aria-hidden="true">×</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="img-container">
+                                                        <div class="row">
+                                                            <div class="col-md-8">
+                                                                <img id="image"
+                                                                     src="https://avatars0.githubusercontent.com/u/3456749">
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <div class="preview"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">Отмена
+                                                    </button>
+                                                    <button type="button" class="btn btn-primary" id="crop">Готово
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 @error('preview_image')
@@ -64,11 +96,45 @@
                                 <label for="exampleInputFile">Добавить главное изображение</label>
                                 <div class="input-group">
                                     <div class="custom-file">
-                                        <input type="file" class="custom-file-input" name="main_image">
-                                        <label class="custom-file-label">Выберите изображение</label>
+
+                                        <input type="file" class="principal_image" name="main_image">
+                                        <input type="hidden" id="main_image_base64" name="main_image_base64">
+
                                     </div>
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">Загрузка</span>
+                                    <div class="modal fade" id="main_modal" tabindex="-1" role="dialog"
+                                         aria-labelledby="modalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="modalLabel">Обрежьте картинку как Вам
+                                                        необходимо</h5>
+                                                    <button type="button" class="close" data-dismiss="modal"
+                                                            aria-label="Close">
+                                                        <span aria-hidden="true">×</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="img-container">
+                                                        <div class="row">
+                                                            <div class="col-md-8">
+                                                                <img id="principal_image"
+                                                                     src="https://avatars0.githubusercontent.com/u/3456749">
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <div class="main_preview"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">Отмена
+                                                    </button>
+                                                    <button type="button" class="btn btn-primary" id="main_crop">Готово
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 @error('main_image')
@@ -88,18 +154,7 @@
                                 <div class="text-danger">{{$message}}</div>
                                 @enderror
                             </div>
-                            <div class="form-group">
-                                <label>Тэги</label>
-                                <select class="select2" name="tag_ids[]" multiple="multiple" data-placeholder="Выберите тэги"
-                                        style="width: 100%;">
-                                    @foreach($tags as $tag)
-                                        <option {{ is_array(old('tag_ids')) && in_array($tag->id, old('tag_ids')) ? 'selected' : '' }} value="{{$tag->id}}">{{$tag->title}}</option>
-                                    @endforeach
-                                </select>
-                                @error('tag_ids')
-                                <div class="text-danger">{{$message}}</div>
-                                @enderror
-                            </div>
+
                             <div class="form-group">
                                 <input type="submit" class="btn btn-primary" value="Добавить">
                             </div>

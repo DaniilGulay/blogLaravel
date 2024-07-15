@@ -48,18 +48,23 @@
                                         <tr>
                                             <td>{{$post->id}}</td>
                                             <td>{{$post->title}}</td>
-                                            <td class="text-center"><a href="{{route('admin.post.show', $post->id)}}"> <i
-                                                        class="far fa-eye"></i></a></td>
-                                            <td class="text-center"><a href="{{route('admin.post.edit', $post->id)}}"
-                                                   class="text-success"> <i class="fas fa-pencil-alt"></i></a></td>
+                                            <td class="text-center">
+                                                <a href="{{route('admin.post.show', $post->id)}}">
+                                                    <i class="far fa-eye"></i></a>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="{{route('admin.post.edit', $post->id)}}" class="text-success">
+                                                    <i class="fas fa-pencil-alt"></i>
+                                                </a>
+                                            </td>
                                             <td class="text-center">
                                                 <form action="{{route('admin.post.delete', $post->id)}}"
-                                                method="POST">
+                                                      method="POST">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="border-0 bg-transparent">
-                                                    <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                                    <i class="fas fa-trash text-danger" role="button"></i>
+                                                        <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                                        <i class="fas fa-trash text-danger" role="button"></i>
                                                     </button>
                                                 </form>
                                             </td>

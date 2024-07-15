@@ -24,6 +24,8 @@ class PostUpdateRequest extends FormRequest
         return [
             'title' => 'required|string',
             'content' => 'required|string',
+            'preview_image_base64' => 'required|string',
+            'main_image_base64' => 'required|string',
             'preview_image' => 'nullable|file',
             'main_image' => 'nullable|file',
             'category_id' => 'required|integer|exists:categories,id',

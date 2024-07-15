@@ -45,11 +45,6 @@
                             </li>
                         @endif
 
-                        @if (Route::has('register'))
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('register') }}">Регистрация</a>
-                            </li>
-                        @endif
                     @else
                         <form action="{{route('logout')}}" method="POST">
                             @csrf
