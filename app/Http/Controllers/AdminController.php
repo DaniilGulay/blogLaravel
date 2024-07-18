@@ -9,7 +9,7 @@ class AdminController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function index(Request $request)
+    public function index()
     {
         return view('admin.main.index');
     }

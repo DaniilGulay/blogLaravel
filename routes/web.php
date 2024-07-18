@@ -8,7 +8,6 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\SingleController;
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\CropImageController;
 use App\Http\Controllers\SelectCategoryController;
 
 
@@ -18,6 +17,7 @@ Route::controller(SiteController::class)->group(function () {
 Route::group(['prefix' => 'posts'], function () {
     Route::controller(SingleController::class)->group(function () {
         Route::get('/', 'index')->name('post.index');
+        Route::get('/more/{post}', 'more')->name('post.more');
         Route::get('/{post}', 'show')->name('post.show');
     });
 });
@@ -31,7 +31,7 @@ Route::group(['prefix' => 'categories'], function () {
     });
 });
 
-Route::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
+Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function () {
     Route::controller(AdminController::class)->as('admin.')->group(function () {
         Route::get('/', 'index')->name('main');
 

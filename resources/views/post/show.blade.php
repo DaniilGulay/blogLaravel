@@ -1,17 +1,18 @@
 @extends('layouts.main')
 
 @section('content')
-    <main class="blog-post">
+    <main class="blog-post mt-5">
         <div class="container">
-            <h1 class="edica-page-title" data-aos="fade-up">{{$post->title}}</h1>
-            <p class="edica-blog-post-meta" data-aos="fade-up"
-               data-aos-delay="200">{{$date->translatedFormat('F')}} {{$date->day}},
-                {{$date->year}} • {{$date->format('H:i')}} </p>
+
             <section class="blog-post-featured-img" data-aos="fade-up" data-aos-delay="300">
                 <div class="w-100 d-flex justify-content-center">
                     <img src="{{asset($post->main_image)}}" alt="featured image" class="img-fluid ">
                 </div>
             </section>
+            {{--вставить рекламу--}}
+
+            {{--/--}}
+            <h1 class="edica-page-title pt-1">{{$post->title}}</h1>
             <section class="post-content">
 
                 <div class="row">
@@ -20,6 +21,9 @@
                     </div>
                 </div>
             </section>
+            {{--вставить рекламу--}}
+
+            {{--/--}}
             <div class="row">
                 <div class="col-lg-9 mx-auto">
                     @if($relatedPosts->count() > 0)

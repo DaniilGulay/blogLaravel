@@ -36,4 +36,8 @@ class ConfirmPasswordController extends Controller
     {
         $this->middleware('auth');
     }
+
+    private function middleware(string $string)
+    {
+    }
 }

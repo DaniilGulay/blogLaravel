@@ -12,12 +12,47 @@
     <script src=" {{asset('assets/vendors/jquery/jquery.min.js')}} "></script>
     <script src=" {{asset('assets/js/loader.js')}} "></script>
 </head>
+<style>
+
+
+    .link_wrapper-more {
+        position: relative;
+    }
+
+    .href-a {
+        display: block;
+        width: 250px;
+        height: 50px;
+        line-height: 50px;
+        font-weight: bold;
+        text-decoration: none;
+        background: #333;
+        text-align: center;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 3px solid #333;
+        transition: all .35s;
+    }
+
+    .href-a:hover {
+        width: 200px;
+        border: 3px solid #2ecc71;
+        background: transparent;
+        color: #2ecc71;
+    }
+
+    .href-a:hover + .icon {
+        border: 3px solid #2ecc71;
+        right: -25%;
+    }
+</style>
 <body>
 <div class="edica-loader"></div>
 <header class="edica-header">
     <div class="container">
         <nav class="navbar navbar-expand-lg navbar-light">
-            <a class="navbar-brand" href="{{route('main.index')}}"><img src="{{asset('assets/images/logo.svg')}}" alt="Blog"></a>
+
             <button class="navbar-toggler d-lg-none" type="button" data-toggle="collapse" data-target="#edicaMainNav"
                     aria-controls="collapsibleNavId" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -41,58 +76,6 @@
 
 <footer class="mt-5 edica-footer">
     <div class="container">
-        <div class="row footer-widget-area">
-            <div class="col-md-3">
-                <a href="index.html" class="footer-brand-wrapper">
-                    <img src="{{asset('assets/images/logo.svg')}} " alt="edica logo">
-                </a>
-                <p class="contact-details">hello@edica.com</p>
-                <p class="contact-details">+23 3000 000 00</p>
-                <nav class="footer-social-links">
-                    <a href="#!"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#!"><i class="fab fa-twitter"></i></a>
-                    <a href="#!"><i class="fab fa-behance"></i></a>
-                    <a href="#!"><i class="fab fa-dribbble"></i></a>
-                </nav>
-            </div>
-            <div class="col-md-3">
-                <nav class="footer-nav">
-                    <a href="#!" class="nav-link">Company</a>
-                    <a href="#!" class="nav-link">Android App</a>
-                    <a href="#!" class="nav-link">ios App</a>
-                    <a href="#!" class="nav-link">Blog</a>
-                    <a href="#!" class="nav-link">Partners</a>
-                    <a href="#!" class="nav-link">Careers</a>
-                </nav>
-            </div>
-            <div class="col-md-3">
-                <nav class="footer-nav">
-                    <a href="#!" class="nav-link">FAQ</a>
-                    <a href="#!" class="nav-link">Reporting</a>
-                    <a href="#!" class="nav-link">Block Storage</a>
-                    <a href="#!" class="nav-link">Tools & Integrations</a>
-                    <a href="#!" class="nav-link">API</a>
-                    <a href="#!" class="nav-link">Pricing</a>
-                </nav>
-            </div>
-            <div class="col-md-3">
-                <div class="dropdown footer-country-dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" id="footerCountryDropdown"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <span class="flag-icon flag-icon-gb flag-icon-squared"></span> United Kingdom <i
-                            class="fas fa-chevron-down ml-2"></i>
-                    </button>
-                    <div class="dropdown-menu" aria-labelledby="footerCountryDropdown">
-                        <button class="dropdown-item" href="#">
-                            <span class="flag-icon flag-icon-us flag-icon-squared"></span> United States
-                        </button>
-                        <button class="dropdown-item" href="#">
-                            <span class="flag-icon flag-icon-au flag-icon-squared"></span> Australia
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="footer-bottom-content">
             <nav class="nav footer-bottom-nav">
                 <a href="#!">Privacy & Policy</a>
@@ -105,6 +88,38 @@
         </div>
     </div>
 </footer>
+<script type="application/javascript">
+    (function () {
+        let conf = {
+                "cy": "RU",
+                "l": "ru",
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cGUiOiJKV1QifQ==.eyJwciI6MiwiYWsiOiJmVEZpSmdzSnZXVzBNS2hMRHlhSmJsRkVURGdxZlY3biIsIndpZCI6Mjd9.YTAyNWQxNTMwM2RjODg0MWZhODA4Yjc2YjQyODZlYzFlNGUzMTBlMWMxMDQwYjJhMjQ0N2MxYjE0MDJkYTgyNA==",
+                "css": " .lmsc-yj115 { display: inline-block; background-color: inherit; } .lmsc-yj115 a { display: inline-block; border-radius: 5px; margin: 8px; background: #fff; color: #000; border: solid; border-width: 1px; border-color: lightgray; box-shadow: 1px 2px 1px 0px lightgray; } .lmsc-yj115 img { margin: 5px; border-radius: 5px; object-fit: cover; } .lmsc-yj115 video { margin: 5px; border-radius: 5px; object-fit: cover; }"
+            },
+            curEl = document.currentScript,
+            url = 'https://lmpush.com/api/mixer?cy=' + conf.cy + '&l=' + conf.l + '&token=' + conf.token
+        fetch(url).then(r => r.json()).then(data => {
+            let innerHTML = '<style>' + conf.css + '</style>';
+            if (data.teasers && data.teasers instanceof Array) {
+                data.teasers.forEach(t => {
+                    if (t.type === 'image') {
+                        innerHTML +=
+                            `<a href='${t.link}' target='_blank'>
+                                <img src='${t.image}' />
+                    </a>`;
+                    } else {
+                        innerHTML +=
+                            `<a href='${t.link}' target='_blank'>
+                                <video src='${t.image}' autoplay muted loop/>
+                    </a>`;
+                    }
+                });
+            }
+            let el = Object.assign(document.createElement('div'), {innerHTML, className: 'lmsc-yj115 vert'});
+            el.style.gridTemplateColumns = 'repeat(' + conf.cl + ', 1fr)';
+            curEl.insertAdjacentElement('afterEnd', el);
+        })
+    })()</script>
 <script src="{{asset('assets/vendors/popper.js/popper.min.js')}} "></script>
 <script src="{{asset('assets/vendors/bootstrap/dist/js/bootstrap.min.js')}} "></script>
 <script src="{{asset('assets/vendors/aos/aos.js')}} "></script>

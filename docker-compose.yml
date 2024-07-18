@@ -4,6 +4,7 @@ services:
             context: docker/app
         volumes:
             - ./:/var/www/laravel.local
+            - ./docker/app/local.ini:/usr/local/etc/php/conf.d/local.ini
         ports:
             - '9000:9000'
             - '3002:3002'

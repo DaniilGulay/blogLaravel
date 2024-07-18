@@ -50,6 +50,7 @@
         margin: 10px;
         border: 1px solid red;
     }
+
     .main_preview {
         text-align: center;
         overflow: hidden;
@@ -237,9 +238,10 @@
     --------------------------------------------*/
     $modal.on('shown.bs.modal', function () {
         cropper = new Cropper(image, {
-            aspectRatio: 0,
+            aspectRatio: 4/3,
             viewMode: 3,
-            preview: '.preview'
+            preview: '.preview',
+            cropBoxResizable: false,
         });
     }).on('hidden.bs.modal', function () {
         cropper.destroy();
@@ -249,9 +251,10 @@
 
     $mainModal.on('shown.bs.modal', function () {
         cropper = new Cropper(mainImage, {
-            aspectRatio: 0,
+            aspectRatio: 4/3,
             viewMode: 3,
-            preview: '.main_preview'
+            preview: '.main_preview',
+            cropBoxResizable: false,
         });
     }).on('hidden.bs.modal', function () {
         cropper.destroy();
@@ -265,11 +268,13 @@
     --------------------------------------------*/
     $("#crop").click(function () {
         canvas = cropper.getCroppedCanvas({
-            Width: 200,
-            Height: 200,
-            imageSmoothingEnabled: true,
-            imageSmoothingQuality: 'high',
+            width: 400,
+            height: 300
         });
+
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
         canvas.toBlob(function (blob) {
             url = URL.createObjectURL(blob);
@@ -287,11 +292,13 @@
 
     $("#main_crop").click(function () {
         canvas = cropper.getCroppedCanvas({
-            width: 200,
-            height: 200,
-            imageSmoothingEnabled: true,
-            imageSmoothingQuality: 'high',
+            width: 800,
+            height: 600,
         });
+
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
         canvas.toBlob(function (blob) {
             url = URL.createObjectURL(blob);

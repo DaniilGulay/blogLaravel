@@ -22,8 +22,7 @@ class CategoryController extends Controller
 
     public function store(AdminRequest $request)
     {
-        $token = $request->session()->token();
-        $token = csrf_token();
+
         $data = $request->validated();
         Category::firstOrcreate($data);
         return redirect()->route('admin.categories.index');

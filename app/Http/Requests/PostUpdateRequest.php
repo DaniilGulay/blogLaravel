@@ -29,8 +29,6 @@ class PostUpdateRequest extends FormRequest
             'preview_image' => 'nullable|file',
             'main_image' => 'nullable|file',
             'category_id' => 'required|integer|exists:categories,id',
-            'tag_ids' => 'nullable|array',
-            'tag_ids.*' => 'nullable|integer|exists:tags,id',
         ];
     }
     public function messages()
@@ -52,9 +50,6 @@ class PostUpdateRequest extends FormRequest
             'category_id.required' => 'Это поле необходимо для заполнения.',
             'category_id.integer' => 'Id категории должно быть числом',
             'category_id.exists' => 'Id категории должно быть в базе данных',
-
-            'tag_ids.array' => 'Необходимо отправить массив данных',
-
 
         ];
     }

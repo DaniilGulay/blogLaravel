@@ -8,7 +8,7 @@
                 <div class="row">
                     @foreach($posts as $post)
                         <div class="col-md-4 fetured-post blog-post" data-aos="fade-up">
-                            <a href="{{route('post.show', $post->id)}}" class="blog-post-permalink">
+                            <a href="{{route('post.more', $post->id)}}" class="blog-post-permalink">
                                 <div class="blog-post-thumbnail-wrapper">
                                     <img src="{{asset($post->preview_image)}} " alt="blog post">
                                 </div>
@@ -34,7 +34,7 @@
                         <div class="row blog-post-row">
                             @foreach($randomPosts as $post)
                                 <div class="col-md-6 blog-post" data-aos="fade-up">
-                                    <a href="{{route('post.show', $post->id)}}" class="blog-post-permalink">
+                                    <a href="{{route('post.more', $post->id)}}" class="blog-post-permalink">
                                         <div class="blog-post-thumbnail-wrapper">
                                             <img src="{{asset($post->preview_image)}} " alt="blog post">
                                         </div>

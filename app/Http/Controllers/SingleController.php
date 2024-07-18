@@ -21,10 +21,17 @@ class SingleController extends Controller
 
         return view('post.index', compact('posts', 'randomPosts', 'categories'));
     }
-
+    public function more(Post $post)
+    {
+        $date = Carbon::parse($post->created_at);
+        $relatedPosts = Post::where('category_id', $post->category_id)
+            ->where('id', '!=', $post->id)
+            ->get()
+            ->take(3);
+        return view('post.more', compact('post', 'date', 'relatedPosts'));
+    }
     public function show(Post $post)
     {
-
         $date = Carbon::parse($post->created_at);
         $relatedPosts = Post::where('category_id', $post->category_id)
             ->where('id', '!=', $post->id)
@@ -32,6 +39,7 @@ class SingleController extends Controller
             ->take(3);
         return view('post.show', compact('post', 'date', 'relatedPosts'));
     }
+
 
 
 }

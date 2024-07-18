@@ -32,8 +32,8 @@ class UserController extends Controller
     {
         $data = $request->validated();
 
-        StoreUserJob::dispatch($data);
-
+        $data['password']= Hash::make($data['password']);
+        User::firstOrCreate(['email' => $data['email']], $data);
         return redirect()->route('admin.user.index');
     }
 

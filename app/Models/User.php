@@ -15,13 +15,12 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, Notifiable, SoftDeletes;
 
     const ROLE_ADMIN = 0;
-    const ROLE_READER = 1;
+
 
     public static function getRoles()
     {
         return [
             self::ROLE_ADMIN => 'Админ',
-            self::ROLE_READER => 'Читатель',
         ];
     }
 
@@ -47,31 +46,10 @@ class User extends Authenticatable implements MustVerifyEmail
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
 
     public function sendEmailVerificationNotification()
     {
         $this->notify(new SendVerifyWithQueueNotification());
     }
 
-    public function likedPosts()
-    {
-      return $this->belongsToMany(Post::class, 'post_user_likes', 'user_id', 'post_id');
-    }
-
-    public function comments()
-    {
-        return $this->hasMany(Comment::class, 'user_id', 'id');
-    }
 }
