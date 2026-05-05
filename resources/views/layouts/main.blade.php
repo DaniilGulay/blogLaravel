@@ -13,7 +13,46 @@
     <script src=" {{asset('assets/js/loader.js')}} "></script>
 </head>
 <style>
+    .container-main {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
 
+    @media (min-width: 400px) {
+        .container-main {
+            max-width: 400px;
+        }
+    }
+
+    @media (min-width: 576px) {
+        .container-main {
+            max-width: 540px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .container-main {
+            max-width: 720px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .container-main {
+            max-width: 960px;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .container-main {
+            max-width: 1140px;
+        }
+    }
+
+    @media (min-width: 1300px) {
+        .container-main {
+            max-width: 1400px;
+        }
+    }
 
     .link_wrapper-more {
         position: relative;
@@ -46,6 +85,23 @@
         border: 3px solid #2ecc71;
         right: -25%;
     }
+
+    .ad-block {
+        display: block;
+    }
+
+    @media only screen and (max-width: 900px) {
+        .ad-block {
+            display: none;
+        }
+    }
+
+    .description {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
 </style>
 <body>
 <div class="edica-loader"></div>
@@ -88,38 +144,8 @@
         </div>
     </div>
 </footer>
-<script type="application/javascript">
-    (function () {
-        let conf = {
-                "cy": "RU",
-                "l": "ru",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cGUiOiJKV1QifQ==.eyJwciI6MiwiYWsiOiJmVEZpSmdzSnZXVzBNS2hMRHlhSmJsRkVURGdxZlY3biIsIndpZCI6Mjd9.YTAyNWQxNTMwM2RjODg0MWZhODA4Yjc2YjQyODZlYzFlNGUzMTBlMWMxMDQwYjJhMjQ0N2MxYjE0MDJkYTgyNA==",
-                "css": " .lmsc-yj115 { display: inline-block; background-color: inherit; } .lmsc-yj115 a { display: inline-block; border-radius: 5px; margin: 8px; background: #fff; color: #000; border: solid; border-width: 1px; border-color: lightgray; box-shadow: 1px 2px 1px 0px lightgray; } .lmsc-yj115 img { margin: 5px; border-radius: 5px; object-fit: cover; } .lmsc-yj115 video { margin: 5px; border-radius: 5px; object-fit: cover; }"
-            },
-            curEl = document.currentScript,
-            url = 'https://lmpush.com/api/mixer?cy=' + conf.cy + '&l=' + conf.l + '&token=' + conf.token
-        fetch(url).then(r => r.json()).then(data => {
-            let innerHTML = '<style>' + conf.css + '</style>';
-            if (data.teasers && data.teasers instanceof Array) {
-                data.teasers.forEach(t => {
-                    if (t.type === 'image') {
-                        innerHTML +=
-                            `<a href='${t.link}' target='_blank'>
-                                <img src='${t.image}' />
-                    </a>`;
-                    } else {
-                        innerHTML +=
-                            `<a href='${t.link}' target='_blank'>
-                                <video src='${t.image}' autoplay muted loop/>
-                    </a>`;
-                    }
-                });
-            }
-            let el = Object.assign(document.createElement('div'), {innerHTML, className: 'lmsc-yj115 vert'});
-            el.style.gridTemplateColumns = 'repeat(' + conf.cl + ', 1fr)';
-            curEl.insertAdjacentElement('afterEnd', el);
-        })
-    })()</script>
+
+
 <script src="{{asset('assets/vendors/popper.js/popper.min.js')}} "></script>
 <script src="{{asset('assets/vendors/bootstrap/dist/js/bootstrap.min.js')}} "></script>
 <script src="{{asset('assets/vendors/aos/aos.js')}} "></script>

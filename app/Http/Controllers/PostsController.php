@@ -27,15 +27,9 @@ class PostsController extends Controller
     {
         $data = $request->validated();
 
-        $previewImageFile = $this->base64ToImage(
-            $data['preview_image_base64'],
-//            storage_path('app/public/images/preview_image_' . uniqid() . '.jpg')
-        );
+        $previewImageFile = $this->base64ToImage($data['preview_image_base64']);
 
-        $mainImageFile = $this->base64ToImage(
-            $data['main_image_base64'],
-//            storage_path('app/public/images/main_image_' . uniqid() . '.jpg')
-        );
+        $mainImageFile = $this->base64ToImage($data['main_image_base64']);
 
         $post = new Post();
         $post->title = $data['title'];
@@ -92,21 +86,16 @@ class PostsController extends Controller
         $encoded_data = $data[1];
 
         $bin = base64_decode($encoded_data);
-
         $size = getImageSizeFromString($bin);
         if (empty($size['mime']) || !str_starts_with($size['mime'], 'image/')) {
             die('Base64 value is not a valid image');
         }
 
         $ext = substr($size['mime'], 6);
-
-
-        if (!in_array($ext, ['png', 'jpeg' ,'jpg'])) {
+        if (!in_array($ext, ['png', 'jpeg', 'jpg'])) {
             die('Неподдерживаемый тип изображения');
         }
-        $storagePath = storage_path('app/public/images/' . uniqid() .'.'. basename($ext));
-
-
+        $storagePath = storage_path('app/public/images/' . uniqid() . '.' . basename($ext));
         file_put_contents($storagePath, $bin);
 
         return $storagePath;
